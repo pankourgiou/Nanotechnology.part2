@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Νανοτεχνολογία: εμβάθυνση</title>
+<style>
+:root{--bg:#e9eff3;--fg:#12212f;--mut:#4d6070;--ac:#0b7a75;--hot:#b5620a;--card:#f7fafb;--bd:#b9c7d1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#14222d;--fg:#e6eef3;--mut:#9db0be;--ac:#5fd0c6;--hot:#f0a24b;--card:#1b2d3b;--bd:#35505f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.08rem/1.7 Georgia,'Palatino Linotype',serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.2rem 5rem}
+h1,h2,h3,button,.num,label{font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:.2rem 0 .8rem;letter-spacing:-.02em;font-weight:800}
+h2{font-size:1.6rem;line-height:1.2;margin:3rem 0 .6rem;font-weight:750}
+h3{font-size:1.1rem;margin:1.4rem 0 .2rem}
+p{margin:.7rem 0;max-width:40rem}
+.lead{font-size:1.2rem;color:var(--mut)}
+.tool{background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:1.2rem 1.2rem 1rem;margin:1.4rem 0}
+.read{font:800 clamp(2.2rem,8vw,3.6rem)/1 'Segoe UI',system-ui,sans-serif;color:var(--ac);margin:.2rem 0}
+.name{font:700 1.2rem 'Segoe UI',system-ui,sans-serif;min-height:1.7em}
+.note{color:var(--mut);min-height:3.2em;margin:.2rem 0 .6rem}
+input[type=range]{width:100%;accent-color:var(--ac);height:2rem}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.axis{position:relative;height:2.6rem;margin:.4rem 0 .2rem;border-bottom:2px solid var(--bd)}
+.axis i{position:absolute;bottom:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--bd)}
+.axis i.on{background:var(--hot);width:16px;height:16px;margin-left:-8px;bottom:-8px}
+.ends{display:flex;justify-content:space-between;color:var(--mut);font:.85rem 'Segoe UI',system-ui,sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:34rem){.two{grid-template-columns:1fr}}
+.two div{border-left:3px solid var(--ac);padding-left:.9rem}
+.two h3{margin-top:0}
+ol.tl{list-style:none;padding:0;margin:1rem 0;border-left:2px solid var(--bd)}
+ol.tl li{padding:0 0 1rem 1.1rem;position:relative}
+ol.tl li::before{content:"";position:absolute;left:-7px;top:.65em;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+ol.tl b{font-family:'Segoe UI',system-ui,sans-serif;color:var(--hot)}
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden;margin:.5rem 0}
+.bar span{display:block;height:100%;background:var(--hot);width:0}
+.kv{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font:.95rem 'Segoe UI',system-ui,sans-serif;color:var(--mut)}
+.kv b{color:var(--fg)}
+.end{border-top:2px solid var(--fg);margin-top:3rem;padding-top:1rem}
+main{counter-reset:s}
+body{background:radial-gradient(1100px 500px at 90% -10%,color-mix(in srgb,var(--ac) 18%,transparent),transparent),var(--bg)}
+h1{background:linear-gradient(90deg,var(--ac),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+main>h2{counter-increment:s;border-top:1px solid var(--bd);padding-top:1.2rem}
+main>h2::before{content:counter(s,decimal-leading-zero);display:block;color:var(--hot);font-size:.6em;letter-spacing:.18em}
+.tool{border-left:5px solid var(--ac);box-shadow:0 10px 26px -14px rgba(8,50,60,.45)}
+.kv{margin:.7rem 0}.kv span{background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:.15rem .8rem}
+.lb{display:block;margin-top:.8rem;font-size:.95rem;color:var(--mut)}
+.fm{background:var(--card);border-left:4px solid var(--hot);padding:.6rem 1rem;border-radius:0 10px 10px 0;overflow-x:auto;max-width:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font:.92rem 'Segoe UI',system-ui,sans-serif}
+th,td{border-bottom:1px solid var(--bd);padding:.45rem .6rem;text-align:left}th{color:var(--hot)}
+</style>
+</head>
+<body>
+<main>
+<h1>Νανοτεχνολογία: όταν το μικρό παίζει με άλλους κανόνες</h1>
+<p class="lead">Εμπλουτισμένη έκδοση με 9 διαδραστικούς υπολογισμούς. Ένα νανόμετρο είναι το ένα δισεκατομμυριοστό του μέτρου. Σε αυτό το μέγεθος τα υλικά δεν είναι απλώς μικρότερα: συμπεριφέρονται αλλιώς. Ξεκίνα από την κλίμακα και κατέβα.</p>
+
+<section class="tool" aria-labelledby="zt">
+<h2 id="zt" style="margin-top:0;font-size:1.1rem">Κατέβα την κλίμακα</h2>
+<div class="read" id="rd" aria-live="polite"></div>
+<div class="name" id="nm"></div>
+<p class="note" id="nt"></p>
+<div class="axis" id="ax" aria-hidden="true"></div>
+<div class="ends" aria-hidden="true"><span>2 m</span><span>0,016 nm</span></div>
+<label for="zs" style="display:block;margin-top:.6rem;font-size:.95rem;color:var(--mut)">Μέγεθος (λογαριθμική κλίμακα): σύρε προς τα δεξιά για να μικρύνεις</label>
+<input id="zs" type="range" min="0" max="108" value="0">
+</section>
+
+<h2>Τι μετράει ως «νανο»</h2>
+<p>Συνήθως μιλάμε για δομές από 1 έως 100 νανόμετρα. Ο ορισμός δεν είναι αυθαίρετος: σε αυτή την περιοχή ένα υλικό αρχίζει να αλλάζει ιδιότητες επειδή μικραίνει το ίδιο το σωματίδιο, όχι επειδή αλλάζει η χημική του σύσταση. Η Ευρωπαϊκή Ένωση χρησιμοποιεί αυτό το εύρος στον ορισμό του «νανοϋλικού» για τη νομοθεσία.</p>
+
+<h3>Δύο δρόμοι για να φτάσεις εκεί</h3>
+<div class="two">
+<div><h3>Από πάνω προς τα κάτω</h3><p>Παίρνεις ένα μεγάλο κομμάτι και το λαξεύεις. Έτσι φτιάχνονται τα τσιπ: φως και χημικά αφαιρούν υλικό από πλακίδια πυριτίου, στρώμα στρώμα.</p></div>
+<div><h3>Από κάτω προς τα πάνω</h3><p>Αφήνεις άτομα και μόρια να οργανωθούν μόνα τους. Το DNA origami διπλώνει έναν μακρύ κλώνο σε προκαθορισμένα σχήματα, και οι κρύσταλλοι αναπτύσσονται έτσι στη φύση.</p></div>
+</div>
+
+<h2>Γιατί αλλάζουν οι κανόνες</h2>
+<h3>1. Η επιφάνεια παίρνει τη θέση του όγκου</h3>
+<p>Όσο μικραίνει ένα σωματίδιο, τόσο μεγαλύτερο ποσοστό των ατόμων του βρίσκεται στην επιφάνεια. Εκεί γίνονται οι αντιδράσεις, γι' αυτό τα νανοσωματίδια είναι εξαιρετικοί καταλύτες. Δοκίμασε τον υπολογισμό για έναν κύβο με ακμή που δίνεις εσύ (ατομική απόσταση περίπου 0,3 nm):</p>
+<section class="tool" aria-labelledby="st">
+<h2 id="st" style="margin-top:0;font-size:1.1rem">Πόσα άτομα βρίσκονται στην επιφάνεια;</h2>
+<div class="kv"><span>Ακμή: <b id="sl"></b></span><span>Άτομα ανά ακμή: <b id="sn"></b></span><span>Στην επιφάνεια: <b id="sp"></b></span></div><div class="kv"><span>Λόγος S/V = 6/L (m⁻¹): <b id="sv"></b></span><span>Σύνολο ατόμων: <b id="sa"></b></span><span>Ειδική επιφάνεια χρυσού (m²/g): <b id="ssa"></b></span></div>
+<div class="bar" aria-hidden="true"><span id="sb"></span></div>
+<input id="ss" type="range" min="0" max="70" value="0" aria-label="Ακμή του κύβου, από 1 cm έως 1 nm">
+<div class="ends" aria-hidden="true"><span>1 cm</span><span>1 nm</span></div>
+</section>
+
+<h3>2. Η κβαντική φύση του πράγματος γίνεται ορατή</h3>
+<p>Όταν ένα σωματίδιο στενεύει αρκετά, τα ηλεκτρόνια μέσα του «χωράνε» μόνο σε ορισμένες ενέργειες, και το μέγεθος ρυθμίζει το χρώμα. Ο χρυσός σε κολλοειδή μορφή βγαίνει ρουμπινί, όχι χρυσός. Το ρωμαϊκό ποτήρι του Λυκούργου (4ος αιώνας) αλλάζει χρώμα από πράσινο σε κόκκινο ανάλογα με τον φωτισμό, επειδή το γυαλί περιέχει νανοσωματίδια χρυσού και αργύρου. Οι κβαντικές τελείες, που ανταμείβονται με το Νόμπελ Χημείας 2023 (Ekimov, Brus, Bawendi), εκμεταλλεύονται ακριβώς αυτό: ίδιο υλικό, άλλο μέγεθος, άλλο χρώμα.</p>
+
+<h3>3. Το φως και τα νανοσωματίδια</h3>
+<p>Σωματίδια πολύ μικρότερα από το μήκος κύματος του ορατού φωτός (400–700 nm) δεν το σκεδάζουν όπως τα μεγάλα. Γι' αυτό το οξείδιο του ψευδαργύρου στα αντηλιακά μπορεί να είναι διάφανο στο δέρμα και να απορροφά την υπεριώδη ακτινοβολία.</p>
+
+<h3>Από τη φυσική στο χρώμα: ηλεκτρόνιο σε κουτί</h3>
+<p>Το πιο απλό μοντέλο: ένα ελεύθερο ηλεκτρόνιο παγιδευμένο σε μήκος L. Οι επιτρεπτές ενέργειες είναι E<sub>n</sub> = n²h²/(8mL²), δηλαδή η ενέργεια ανεβαίνει όπως 1/L². Αν στενέψεις το κουτί στο μισό, η πρώτη στάθμη τετραπλασιάζεται. Αυτή η ευαισθησία στο μέγεθος είναι η καρδιά του κβαντικού περιορισμού.</p>
+<section class="tool" aria-labelledby="qt">
+<h2 id="qt" style="margin-top:0;font-size:1.1rem">Κουτί και κβαντική τελεία</h2>
+<label for="qb" style="font-size:.95rem;color:var(--mut)">Μήκος του κουτιού: <b id="ql"></b></label>
+<input id="qb" type="range" min="5" max="100" value="20">
+<div class="kv"><span>Πρώτη στάθμη E<sub>1</sub>: <b id="qe"></b></span><span>Μετάβαση 1→2 (φως): <b id="qw"></b></span></div>
+<label for="qd" style="display:block;margin-top:1rem;font-size:.95rem;color:var(--mut)">Διάμετρος τελείας CdSe: <b id="qdl"></b></label>
+<input id="qd" type="range" min="20" max="75" value="40">
+<div class="kv"><span>Πρώτη κορυφή απορρόφησης: <b id="qa"></b></span><span>Θεωρία Brus: <b id="qbr"></b></span><span>Χρώμα εκπομπής (περίπου): <i id="qs" style="display:inline-block;width:1.4rem;height:1.4rem;border-radius:50%;vertical-align:middle;border:1px solid var(--bd)"></i></span></div>
+<p class="note" style="min-height:0">Το κουτί είναι ακριβής μαθηματική εξίσωση, αλλά ιδανικό μοντέλο. Για την τελεία χρησιμοποιείται ο εμπειρικός τύπος των Yu και συνεργατών (Chem. Mater., 2003), που προέκυψε από μετρήσεις και ισχύει για CdSe. Η εκπομπή είναι συνήθως 10–30 nm προς το κόκκινο σε σχέση με την απορρόφηση.</p>
+</section>
+<p class="fm">Brus: E(R) ≈ E<sub>g</sub> + ħ²π²/(2R²)·(1/m<sub>e</sub>* + 1/m<sub>h</sub>*) − 1,8e²/(4πεε₀R), με CdSe: E<sub>g</sub> = 1,74 eV, m<sub>e</sub>* = 0,13, m<sub>h</sub>* = 0,45, ε = 10,6. Το μοντέλο πλησιάζει τον εμπειρικό τύπο στις μεγάλες τελείες (στα 7,5 nm διαφέρουν λιγότερο από 10 nm) και αποκλίνει στις μικρές (στα 4 nm περίπου 100 nm, και στα 2 nm δίνει μη ρεαλιστικό υπεριώδες), γιατί η απειρόβαθη παγίδα υπερεκτιμά τον περιορισμό.</p>
+<h2>Πώς βλέπεις και πιάνεις το αόρατο</h2>
+<p>Κανένα συμβατικό οπτικό μικροσκόπιο δεν ξεχωρίζει κάτι πολύ μικρότερο από περίπου 200 nm (οι τεχνικές υπερ-ανάλυσης, Νόμπελ 2014, το ξεπερνούν με ειδικά τεχνάσματα). Χρειάστηκαν άλλοι τρόποι.</p>
+<p><b>Μικροσκόπιο σήραγγας (STM, 1981).</b> Μια ακίδα πλησιάζει μια επιφάνεια σε απόσταση λίγων ατόμων και μετράει ένα ηλεκτρικό ρεύμα που εξαρτάται κατά κύριο λόγο από αυτή την απόσταση. Το 1990 ερευνητές της IBM το χρησιμοποίησαν για να τοποθετήσουν 35 άτομα ξένου και να γράψουν «IBM».</p>
+<p><b>Μικροσκόπιο ατομικής δύναμης (AFM, 1986).</b> Μια μικροσκοπική ακίδα «ψηλαφεί» την επιφάνεια και δουλεύει και σε μονωτές, που το STM δεν μπορεί.</p>
+<p><b>Ηλεκτρονικά μικροσκόπια.</b> Χρησιμοποιούν δέσμες ηλεκτρονίων, με πολύ μικρότερο μήκος κύματος από το φως. Η κρυοηλεκτρονική μικροσκοπία, που κατέληξε σε Νόμπελ Χημείας το 2017, δείχνει βιομόρια παγωμένα στη φυσική τους μορφή.</p>
+
+<h3>Γιατί τα ηλεκτρόνια βλέπουν πιο μικρά</h3><p>Το μήκος κύματος de Broglie του ηλεκτρονίου είναι λ = h/√(2m<sub>e</sub>eV·(1 + eV/2m<sub>e</sub>c²)). Ο διορθωτικός παράγοντας είναι σχετικιστικός και στα 300 kV αλλάζει το αποτέλεσμα κατά ~14%. Στην πράξη η ανάλυση περιορίζεται από τις εκτροπές των φακών, όχι από το λ.</p><section class="tool" aria-labelledby="et"><h2 id="et" style="margin-top:0;font-size:1.1rem">Μήκος κύματος ηλεκτρονίου</h2><label class="lb" for="e_v">Τάση επιτάχυνσης: <b id="e_vl"></b></label><input id="e_v" type="range" min="1" max="300" value="200"><div class="kv"><span>λ (σχετικιστικό): <b id="e_l"></b></span><span>Διόρθωση σε σχέση με το μη σχετικιστικό: <b id="e_c"></b></span><span>Φορές μικρότερο από φως 550 nm: <b id="e_r"></b></span></div></section>
+<h3>Πόσο μεγάλος είναι ο κρύσταλλος; Εξίσωση Scherrer</h3><p>Η περίθλαση ακτίνων Χ διαπλατύνεται όταν οι κρυσταλλίτες μικραίνουν: D = Kλ/(β·cosθ), με K ≈ 0,9, β το πλάτος της κορυφής σε ακτίνια και λ = 0,15406 nm (Cu Kα). Ο τύπος δίνει κατώτερο όριο, γιατί αγνοεί τη διεύρυνση του οργάνου και τις παραμορφώσεις.</p><section class="tool" aria-labelledby="ct"><h2 id="ct" style="margin-top:0;font-size:1.1rem">Μέγεθος κρυσταλλίτη από ακτίνες Χ</h2><label class="lb" for="c_t">Θέση κορυφής 2θ: <b id="c_tl"></b></label><input id="c_t" type="range" min="200" max="800" value="382"><label class="lb" for="c_b">Πλάτος β (FWHM): <b id="c_bl"></b></label><input id="c_b" type="range" min="5" max="200" value="50"><div class="kv"><span>Μέγεθος D: <b id="c_d"></b></span></div></section>
+<h2>Τα υλικά-πρωταγωνιστές</h2>
+<p><b>Γραφένιο:</b> ένα στρώμα ατόμων άνθρακα σε εξαγωνικό πλέγμα, πολύ ισχυρό και καλός αγωγός. Απομονώθηκε το 2004 από τους Geim και Novoselov, με σελοτέιπ πάνω σε γραφίτη.</p>
+<p><b>Νανοσωλήνες άνθρακα:</b> το ίδιο πλέγμα τυλιγμένο σε κύλινδρο, με διάμετρο λίγα νανόμετρα. Ανάλογα με το πώς τυλίγεται, ο σωλήνας γίνεται μέταλλο ή ημιαγωγός.</p>
+<p><b>Φουλερένια:</b> κλειστά «κλουβιά» ατόμων άνθρακα, με πιο γνωστό το C60 (1985).</p>
+<p><b>Λιπιδικά νανοσωματίδια:</b> μικρές σφαίρες λιπαρών που μεταφέρουν φάρμακα. Το Doxil (1995) ήταν το πρώτο εγκεκριμένο από τον FDA νανοφάρμακο, και το 2020 παρόμοια λιπιδικά σωματίδια μετέφεραν το mRNA των εμβολίων.</p>
+
+<h3>Γραφένιο με αριθμούς</h3><p>Κάθε στρώμα απορροφά περίπου το 2,3% του φωτός (πα, όπου α η σταθερά λεπτής υφής), έχει πάχος περίπου 0,335 nm και μάζα 0,77 mg ανά m².</p><section class="tool" aria-labelledby="gt"><h2 id="gt" style="margin-top:0;font-size:1.1rem">Στοίβα γραφενίου</h2><label class="lb" for="g_n">Αριθμός στρωμάτων: <b id="g_nl"></b></label><input id="g_n" type="range" min="1" max="50" value="1"><div class="kv"><span>Πάχος: <b id="g_t"></b></span><span>Μάζα ανά m²: <b id="g_m"></b></span><span>Διαπερατότητα φωτός: <b id="g_o"></b></span></div></section>
+<h3>Νανοσωλήνας άνθρακα: το ζεύγος (n, m)</h3><p>Ο τρόπος τυλίγματος ορίζεται από τους δείκτες (n, m). Διάμετρος d = a√(n²+nm+m²)/π με a = 0,246 nm, γωνία θ = arctan(√3·m/(2n+m)). Αν το n − m διαιρείται με το 3 ο σωλήνας είναι μεταλλικός (απλοποίηση: οι μη-armchair έχουν μικροσκοπικό χάσμα). Αλλιώς το χάσμα είναι περίπου 0,82/d (eV, d σε nm).</p><section class="tool" aria-labelledby="nt2"><h2 id="nt2" style="margin-top:0;font-size:1.1rem">Αριθμομηχανή χειραλικότητας</h2><label class="lb" for="n_n">n: <b id="n_nl"></b></label><input id="n_n" type="range" min="4" max="20" value="10"><label class="lb" for="n_m">m: <b id="n_ml"></b></label><input id="n_m" type="range" min="0" max="20" value="10"><div class="kv"><span>Τύπος: <b id="n_k"></b></span><span>Διάμετρος: <b id="n_d"></b></span><span>Γωνία: <b id="n_a"></b></span><span>Ηλεκτρική συμπεριφορά: <b id="n_t"></b></span><span>Χάσμα ενέργειας: <b id="n_g"></b></span></div></section>
+<h2>Πού το συναντάς ήδη</h2>
+<p><b>Στα τσιπ.</b> Τα τρανζίστορ έχουν λεπτομέρειες δεκάδων νανομέτρων. Οι ονομασίες «5 nm» ή «3 nm» των κατασκευαστών είναι εμπορικές και δεν αντιστοιχούν σε μία συγκεκριμένη μέτρηση πάνω στο τσιπ.</p>
+<h3>Γιατί το «3 nm» δεν είναι 3 nm: το όριο του φωτός</h3>
+<p>Τα τσιπ τυπώνονται με φως. Το κριτήριο του Rayleigh δίνει την ελάχιστη μισή περίοδο (half-pitch) ως k<sub>1</sub>·λ/NA, όπου λ το μήκος κύματος, NA το αριθμητικό άνοιγμα των οπτικών και k<sub>1</sub> ένας παράγοντας διεργασίας, με θεωρητικό κάτω όριο 0,25 για μία έκθεση. Γι' αυτό η βιομηχανία πέρασε από το βαθύ υπεριώδες (193 nm) στο ακραίο υπεριώδες (13,5 nm).</p>
+<section class="tool" aria-labelledby="lt">
+<h2 id="lt" style="margin-top:0;font-size:1.1rem">Ελάχιστη λεπτομέρεια ενός μηχανήματος λιθογραφίας</h2>
+<label for="ls" style="font-size:.95rem;color:var(--mut)">Τύπος</label>
+<select id="ls" style="display:block;font:inherit;padding:.4rem;margin:.2rem 0 .6rem;max-width:100%;background:var(--card);color:var(--fg);border:1.5px solid var(--bd);border-radius:8px"><option value="193,1.35">DUV εμβάπτισης: λ = 193 nm, NA = 1,35</option><option value="13.5,0.33">EUV: λ = 13,5 nm, NA = 0,33</option><option value="13.5,0.55">High-NA EUV: λ = 13,5 nm, NA = 0,55</option></select>
+<label for="lk" style="font-size:.95rem;color:var(--mut)">Παράγοντας k<sub>1</sub>: <b id="lkl"></b></label>
+<input id="lk" type="range" min="25" max="60" value="30">
+<div class="kv"><span>Ελάχιστη μισή περίοδος: <b id="lr"></b></span></div>
+</section>
+<p><b>Στην ιατρική.</b> Στοχευμένη μεταφορά φαρμάκων, διαγνωστικά, και ανάλυση πρωτεϊνών με πολύ μεγάλη λεπτομέρεια.</p>
+<p><b>Στην ενέργεια και το νερό.</b> Καταλύτες, ηλιακά κύτταρα με κβαντικές τελείες, μεμβράνες φιλτραρίσματος.</p>
+
+<h3>Μέσα στο σώμα: ο κόσμος της διάχυσης</h3>
+<p>Σε αυτή την κλίμακα το νερό συμπεριφέρεται σαν μέλι, γιατί κυριαρχεί το ιξώδες. Ο αριθμός Reynolds ενός βακτηρίου είναι της τάξης του 10⁻⁵, οπότε η αδράνεια δεν μετράει και τα σωματίδια δεν «πλέουν», απλώς τρεμοπαίζουν από τις συγκρούσεις με μόρια νερού (κίνηση Brown). Ο συντελεστής διάχυσης δίνεται από τη σχέση Stokes–Einstein, D = k<sub>B</sub>T/(6πηr), και ο χρόνος να διανύσει απόσταση x είναι περίπου t = x²/(6D). Προσοχή: ο χρόνος μεγαλώνει με το τετράγωνο της απόστασης.</p>
+<section class="tool" aria-labelledby="dt">
+<h2 id="dt" style="margin-top:0;font-size:1.1rem">Πόσο αργά ταξιδεύει ένα νανοσωματίδιο στο νερό;</h2>
+<label for="dr" style="font-size:.95rem;color:var(--mut)">Ακτίνα σωματιδίου: <b id="drl"></b></label>
+<input id="dr" type="range" min="0" max="30" value="10">
+<label for="dx" style="font-size:.95rem;color:var(--mut)">Απόσταση: <b id="dxl"></b></label>
+<input id="dx" type="range" min="0" max="30" value="20">
+<div class="kv"><span>Συντελεστής D: <b id="dd"></b></span><span>Χρόνος: <b id="dt2"></b></span><span>Τυπική μετατόπιση σε 1 s: <b id="dm"></b></span></div>
+<p class="note" style="min-height:0">Νερό στους 25 °C (η = 0,89 mPa·s), σφαιρικό σωματίδιο, ελεύθερη διάχυση χωρίς ροή. Μέσα σε ένα κύτταρο η πραγματική κίνηση είναι πιο αργή, λόγω της πυκνότητας του κυτταροπλάσματος.</p>
+</section>
+<p>Εδώ φαίνεται και γιατί το μέγεθος ρυθμίζει τη μοίρα ενός νανοφαρμάκου. Σωματίδια μικρότερα από περίπου 5,5 nm (υδροδυναμική διάμετρος) φιλτράρονται γρήγορα από τα νεφρά. Σωματίδια κάπου από 10 έως 200 nm μπορούν να κυκλοφορούν πιο πολύ, και ένα μέρος τους εισχωρεί σε όγκους με διαπερατά αγγεία. Τα μεγαλύτερα συλλαμβάνονται συνήθως από το ήπαρ και τον σπλήνα. Είναι εμπειρικοί κανόνες: η επιφανειακή χημεία αλλάζει πολύ τα όρια.</p>
+<h2>Τι δεν ξέρουμε ακόμα</h2>
+<p>Ό,τι αντιδρά εύκολα μπορεί να αντιδρά και με ό,τι δεν θέλουμε. Σε πειράματα σε ζώα, ορισμένοι μακροί και σκληροί νανοσωλήνες άνθρακα προκάλεσαν βλάβες που θυμίζουν τον αμίαντο (Poland και συνεργάτες, 2008). Δεν είναι όλοι οι νανοσωλήνες ίδιοι, και αυτό είναι ακριβώς το θέμα: κάθε υλικό χρειάζεται δική του αξιολόγηση. Μένουν ανοιχτά ερωτήματα για το τι γίνεται στο περιβάλλον, π.χ. με νανοσωματίδια αργύρου, και για το πώς θα ρυθμιστεί η χρήση τους.</p>
+<p>Η ιδέα των αυτοαναπαραγόμενων νανομηχανών που «τρώνε» τα πάντα (grey goo) έμεινε θεωρητικό σενάριο και θεωρείται από τους περισσότερους ειδικούς μη ρεαλιστική. Οι πραγματικοί κίνδυνοι είναι πιο καθημερινοί και πιο εύκολο να μελετηθούν.</p>
+
+<h2>Μια πορεία από το 1959 έως σήμερα</h2>
+<ol class="tl">
+<li><b>1959</b> Ο Richard Feynman δίνει την ομιλία «There's Plenty of Room at the Bottom» και ρωτά πόσο μικρά μπορούμε να χειριστούμε τα πράγματα.</li>
+<li><b>1974</b> Ο Norio Taniguchi χρησιμοποιεί τον όρο «νανοτεχνολογία» για την ακριβή κατεργασία υλικών.</li>
+<li><b>1981</b> Το μικροσκόπιο σήραγγας (Binnig, Rohrer): Νόμπελ Φυσικής 1986.</li>
+<li><b>1985</b> Το φουλερένιο C60 (Kroto, Curl, Smalley): Νόμπελ Χημείας 1996.</li>
+<li><b>1990</b> Τα άτομα ξένου της IBM γράφουν το όνομα της εταιρείας.</li>
+<li><b>1991</b> Ο Sumio Iijima παρατηρεί νανοσωλήνες άνθρακα.</li>
+<li><b>1995</b> Το Doxil, το πρώτο εγκεκριμένο νανοφάρμακο.</li>
+<li><b>2004</b> Απομόνωση του γραφενίου: Νόμπελ Φυσικής 2010.</li>
+<li><b>2016</b> Νόμπελ Χημείας για τις μοριακές μηχανές (Sauvage, Stoddart, Feringa).</li>
+<li><b>2020</b> Τα εμβόλια mRNA φτάνουν στους ανθρώπους μέσα σε λιπιδικά νανοσωματίδια.</li>
+<li><b>2023</b> Νόμπελ Χημείας για τις κβαντικές τελείες.</li>
+</ol>
+
+<h2>Φύλλο τύπων</h2><div class="tw"><table><tr><th>Μέγεθος</th><th>Τύπος</th><th>Παράδειγμα</th></tr><tr><td>Επιφάνεια/όγκος</td><td>6/L (κύβος)</td><td>L = 1 nm → 6 nm⁻¹</td></tr><tr><td>Κουτί</td><td>E₁ = h²/(8mL²)</td><td>L = 2 nm → 0,094 eV</td></tr><tr><td>Φως ↔ ενέργεια</td><td>λ(nm) = 1239,84/E(eV)</td><td>E = 2 eV → 620 nm</td></tr><tr><td>Λιθογραφία</td><td>k₁λ/NA</td><td>13,5 nm, NA 0,55, k₁ 0,3 → 7,4 nm</td></tr><tr><td>Διάχυση</td><td>D = k<sub>B</sub>T/(6πηr)</td><td>r = 10 nm → ≈ 25 μm²/s</td></tr><tr><td>de Broglie</td><td>h/√(2meV)</td><td>300 kV → 1,97 pm</td></tr><tr><td>Scherrer</td><td>0,9λ/(β cosθ)</td><td>β = 0,5° → ~17 nm</td></tr><tr><td>Νανοσωλήνας</td><td>0,246√(n²+nm+m²)/π</td><td>(10,10) → 1,36 nm</td></tr></table></div>
+<div class="end">
+<p><b>Συνοπτικά:</b> στο νανο, η επιφάνεια μετράει περισσότερο από τον όγκο, το μέγεθος αλλάζει το χρώμα και τη συμπεριφορά, και τα εργαλεία «ψηλαφούν» αντί να βλέπουν. Η τεχνολογία δουλεύει ήδη γύρω σου. Το ερώτημα είναι πόσο προσεκτικά θα τη χρησιμοποιήσουμε.</p>
+</div>
+</main>
+
+<script>
+(function(){
+const O=[['άνθρωπος',1.7,'Ύψος ενήλικα.'],['μυρμήγκι',3e-3,'Περίπου 3 mm.'],['τρίχα',8e-5,'Το πάχος της είναι περίπου 50–100 μm.'],['ερυθρό αιμοσφαίριο',7e-6,'Διάμετρος περίπου 7 μm.'],['βακτήριο',2e-6,'Για παράδειγμα, το E. coli έχει μήκος περίπου 2 μm.'],['ιός (π.χ. κορονοϊός)',1e-7,'Περίπου 100 nm: πολύ κάτω από το όριο του οπτικού μικροσκοπίου.'],['ριβόσωμα',2.5e-8,'Η «μηχανή» που φτιάχνει πρωτεΐνες, περίπου 20–25 nm.'],['κβαντική τελεία',5e-9,'Από 2 έως 10 nm, ανάλογα με το υλικό και το χρώμα.'],['έλικα DNA',2e-9,'Πλάτος περίπου 2 nm.'],['άτομο',1e-10,'Περίπου 0,1 nm. Εδώ τελειώνει η κλίμακα του μοριακού κόσμου.']];
+const $=i=>document.getElementById(i),MAXE=-10.8;
+const SU={'-':'⁻',0:'⁰',1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶',7:'⁷',8:'⁸',9:'⁹'};
+function nf(x,d){return x.toLocaleString('el-GR',{maximumSignificantDigits:d||3})}
+function sci(x){if(x>=.01&&x<1e4)return nf(x,3);const e=Math.floor(Math.log10(x));let m=(x/Math.pow(10,e)).toFixed(1),ee=e;if(m==='10.0'){m='1.0';ee++}return m.replace('.',',')+'×10'+String(ee).split('').map(c=>SU[c]).join('')}
+function fmt(m){const U=[['m',1],['mm',1e-3],['μm',1e-6],['nm',1e-9]];let u=U[3];for(const x of U)if(m>=x[1]*.9999){u=x;break}
+ const v=m/u[1];return v.toLocaleString('el-GR',{maximumSignificantDigits:2})+' '+u[0]}
+const ax=$('ax');O.forEach(o=>{const i=document.createElement('i');i.style.left=((0.3-Math.log10(o[1]))/(0.3-MAXE)*100)+'%';ax.appendChild(i)});
+function zoom(){const e=0.3-($('zs').value/108)*(0.3-MAXE),m=Math.pow(10,e);
+ let b=0,bd=9;O.forEach((o,k)=>{const d=Math.abs(Math.log10(o[1])-e);if(d<bd){bd=d;b=k}});
+ $('rd').textContent=fmt(m);
+ const near=bd<.3;$('nm').textContent=near?O[b][0]:'Ανάμεσα σε γνωστά μεγέθη';
+ $('nt').textContent=near?O[b][2]+(1.7/m>=1.5?' Είναι περίπου '+(1.7/m).toLocaleString('el-GR',{maximumSignificantDigits:2})+' φορές μικρότερο από έναν άνθρωπο.':''):'Συνέχισε να σύρεις: το κοντινότερο γνωστό αντικείμενο είναι '+O[b][0]+' ('+fmt(O[b][1])+').';
+ [...ax.children].forEach((i,k)=>i.className=near&&k===b?'on':'')}
+$('zs').oninput=zoom;zoom();
+function surf(){const L=Math.pow(10,-2-($('ss').value/70)*7),n=Math.max(2,Math.round(L/0.3e-9)),f=1-Math.pow((n-2)/n,3);
+ $('sl').textContent=fmt(L);$('sn').textContent=n.toLocaleString('el-GR');
+ $('sp').textContent=(f*100).toLocaleString('el-GR',{maximumSignificantDigits:2})+' %';$('sb').style.width=(f*100)+'%';$('sv').textContent=sci(6/L);$('sa').textContent=sci(Math.pow(n,3));$('ssa').textContent=sci(6/(19.3e6*L))}
+$('ss').oninput=surf;surf();
+function rgb(w){let r=0,g=0,b=0;if(w<440){r=(440-w)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=(510-w)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=(645-w)/65}else{r=1}
+ const f=w<420?.3+.7*(w-380)/40:w>700?.3+.7*(780-w)/80:1;return 'rgb('+[r,g,b].map(c=>Math.round(255*Math.pow(c*f,.8))).join(',')+')'}
+const HE=6.62607e-34,ME=9.10938e-31,EV=1.602177e-19;
+function box(){const L=$('qb').value/10,E1=HE*HE/(8*ME*L*L*1e-18)/EV,lam=1239.84/(3*E1);
+ $('ql').textContent=fmt(L*1e-9);$('qe').textContent=E1.toLocaleString('el-GR',{maximumSignificantDigits:2})+' eV';
+ $('qw').textContent=lam>=1000?(lam/1000).toLocaleString('el-GR',{maximumSignificantDigits:2})+' μm (υπέρυθρο)':lam.toLocaleString('el-GR',{maximumSignificantDigits:3})+' nm'}
+function Dof(l){return 1.6122e-9*l**4-2.6575e-6*l**3+1.6242e-3*l*l-0.4277*l+41.57}
+function dot(){const D=$('qd').value/10;let lo=380,hi=680;for(let i=0;i<40;i++){const m=(lo+hi)/2;Dof(m)<D?lo=m:hi=m}
+ $('qdl').textContent=D.toLocaleString('el-GR',{minimumFractionDigits:1})+' nm';$('qa').textContent=Math.round(lo)+' nm';$('qs').style.background=rgb(lo+25);const R=D*1e-9/2,hb=1.054572e-34,E=1.74+hb*hb*Math.PI*Math.PI/(2*R*R)*(1/(0.13*ME)+1/(0.45*ME))/EV-1.8*2.30708e-28/(10.6*R)/EV;$('qbr').textContent=Math.round(1239.84/E)+' nm'}
+$('qb').oninput=box;$('qd').oninput=dot;box();dot();
+function lit(){const[l,n]=$('ls').value.split(',').map(Number),k=$('lk').value/100;$('lkl').textContent=k.toLocaleString('el-GR');$('lr').textContent=(k*l/n).toLocaleString('el-GR',{maximumSignificantDigits:2})+' nm'}
+$('ls').onchange=$('lk').oninput=lit;lit();
+function ft(t){return t<1e-3?(t*1e6).toLocaleString('el-GR',{maximumSignificantDigits:2})+' μs':t<1?(t*1e3).toLocaleString('el-GR',{maximumSignificantDigits:2})+' ms':t<120?t.toLocaleString('el-GR',{maximumSignificantDigits:2})+' s':t<7200?(t/60).toLocaleString('el-GR',{maximumSignificantDigits:2})+' λεπτά':(t/3600).toLocaleString('el-GR',{maximumSignificantDigits:2})+' ώρες'}
+function dif(){const r=1e-9*Math.pow(10,$('dr').value/10),x=1e-7*Math.pow(10,$('dx').value/10),D=1.380649e-23*298.15/(6*Math.PI*8.9e-4*r);
+ $('drl').textContent=fmt(r);$('dxl').textContent=fmt(x);$('dd').textContent=(D*1e12).toLocaleString('el-GR',{maximumSignificantDigits:2})+' μm²/s';$('dt2').textContent=ft(x*x/(6*D));$('dm').textContent=nf(Math.sqrt(6*D)*1e6,2)+' μm'}
+$('dr').oninput=$('dx').oninput=dif;dif();
+
+function ele(){const V=$('e_v').value*1e3,a=ME*EV*V,l0=HE/Math.sqrt(2*a),l=HE/Math.sqrt(2*a*(1+EV*V/(2*ME*8.98755e16)));
+$('e_vl').textContent=$('e_v').value+' kV';$('e_l').textContent=nf(l*1e12,3)+' pm';$('e_c').textContent=nf((l0/l-1)*100,2)+' %';$('e_r').textContent=sci(550e-9/l)}
+$('e_v').oninput=ele;ele();
+function sch(){const t=$('c_t').value/10,b=$('c_b').value/100,D=0.9*0.15406/(b*Math.PI/180*Math.cos(t*Math.PI/360));
+$('c_tl').textContent=nf(t,3)+'°';$('c_bl').textContent=nf(b,2)+'°';$('c_d').textContent=nf(D,3)+' nm'}
+$('c_t').oninput=$('c_b').oninput=sch;sch();
+function grp(){const N=+$('g_n').value;$('g_nl').textContent=N;$('g_t').textContent=nf(0.335*N,3)+' nm';$('g_m').textContent=nf(0.77*N,3)+' mg/m²';$('g_o').textContent=nf(Math.pow(0.977,N)*100,3)+' %'}
+$('g_n').oninput=grp;grp();
+function cnt(){let n=+$('n_n').value,m=+$('n_m').value;if(m>n){const q=n;n=m;m=q}
+const d=0.246*Math.sqrt(n*n+n*m+m*m)/Math.PI,th=Math.atan(Math.sqrt(3)*m/(2*n+m))*180/Math.PI,met=(n-m)%3===0;
+$('n_nl').textContent=$('n_n').value;$('n_ml').textContent=$('n_m').value;$('n_k').textContent=n===m?'armchair':m===0?'zigzag':'χειρόμορφος';
+$('n_d').textContent=nf(d,3)+' nm';$('n_a').textContent=nf(th,3)+'°';$('n_t').textContent=met?'μεταλλικός':'ημιαγωγός';$('n_g').textContent=met?'≈ 0':nf(0.8236/d,2)+' eV'}
+$('n_n').oninput=$('n_m').oninput=cnt;cnt();
+})();
+</script>
+</body>
+</html>
